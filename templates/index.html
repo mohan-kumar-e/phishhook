@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PhishSentry - Gmail</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; }
+      .btn { display:inline-block; padding: .6rem 1rem; border-radius: .5rem; border: 1px solid #ccc; text-decoration:none; }
+      .list { margin-top: 1rem; }
+      pre { background: #f7f7f7; padding: 1rem; border-radius: .5rem; overflow:auto; }
+    </style>
+  </head>
+  <body>
+    <h1>PhishSentry — Gmail Integration</h1>
+    {% if not authed %}
+      <p>Connect your Google account to fetch emails.</p>
+      <a class="btn" href="{{ url_for('authorize') }}">Authorize with Google</a>
+    {% else %}
+      <p>Authenticated. <a class="btn" href="{{ url_for('list_emails') }}">List recent emails (JSON)</a></p>
+      {% if has_model %}
+        <p>Click an email's <code>id</code> from the JSON and visit <code>/classify/&lt;id&gt;</code> to score it.</p>
+      {% else %}
+        <p><strong>Model not found.</strong> Run <code>python train_model.py</code> to generate <code>model/*.pkl</code>.</p>
+      {% endif %}
+    {% endif %}
+    <div class="list">
+      <p><em>Redirect URI must match what's in your Google OAuth client (e.g., http://127.0.0.1:5000/callback).</em></p>
+    </div>
+  </body>
+</html>
