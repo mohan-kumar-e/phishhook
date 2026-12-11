@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="eyebrow">Analyze</div>
+    <h1>Is this email a phishing attack?</h1>
+    <p class="lede">Paste a full email (headers included works best), upload a .eml file, or check a single link. Every verdict comes with the exact reasons behind it.</p>
+  </div>
+  <div class="hero-meta">
+    <span>Signals <b>URL · header · content · QR · attachment</b></span>
+    <span>Fusion <b>noisy-OR</b></span>
+  </div>
+</section>
+
+{% set h = model.get('holdout_original_emails') if model_ready else None %}
+<div class="kpis">
+  <div class="glass stat"><div class="stat-label">Hold-out accuracy</div><div class="stat-value">{{ '%.1f'|format(h.accuracy*100) if h else '–' }}<small>%</small></div><div class="stat-note">Original 48 emails, never trained on</div></div>
+  <div class="glass stat"><div class="stat-label">ROC-AUC</div><div class="stat-value">{{ '%.3f'|format(h.roc_auc) if h else '–' }}</div><div class="stat-note">Text model only</div></div>
+  <div class="glass stat"><div class="stat-label">False positives</div><div class="stat-value">{{ '%.1f'|format(h.false_positive_rate*100) if h else '–' }}<small>%</small></div><div class="stat-note">Legit mail flagged</div></div>
+  <div class="glass stat"><div class="stat-label">Training set</div><div class="stat-value">{{ model.train_size if model_ready else '–' }}</div><div class="stat-note">{{ 'Trained ' ~ model.trained_at[:10] if model_ready and model.trained_at else 'No model yet' }}</div></div>
+</div>
+
+<div class="grid-side">
+  <form class="glass panel" method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="panel-head"><h2>Analyze an email</h2><span class="meta">Raw source or .eml</span></div>
+    <textarea name="raw" rows="12" placeholder="Paste the raw email here.&#10;Gmail: More (three dots) > Show original > Copy to clipboard.&#10;Outlook: File > Properties > Internet headers + body.&#10;&#10;Plain text bodies work too."></textarea>
+    <div class="form-row">
+      <label class="drop drop-inline">
+        <input type="file" name="eml" accept=".eml,message/rfc822">
+        <b>Upload .eml</b><span class="fname"></span>
+      </label>
+      <button class="btn primary">Analyze</button>
+    </div>
+    {% if samples %}
+    <div class="samples"><h4>Try a sample</h4>
+      <div class="chips">{% for s in samples %}<button class="chip" name="sample" value="{{ s }}">{{ s[3:-4].replace('_',' ') }}</button>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </form>
+
+  <div class="side">
+    <form class="glass panel" method="post" action="{{ url_for('check_url') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="panel-head"><h2>Check a link</h2></div>
+      <input type="url" name="url" placeholder="https://secure-paypal.account-verify.xyz/login">
+      <button class="btn primary block" style="margin-top:10px">Check URL</button>
+      <p class="hint">Offline: typosquats, homoglyphs, brand-in-subdomain, IP hosts, shorteners, risky TLDs.</p>
+    </form>
+    <div class="glass panel">
+      <div class="panel-head"><h2>Model</h2><span class="meta">TF-IDF + logistic regression</span></div>
+      {% if model_ready %}
+        <p class="small" style="margin:0">Trained {{ model.trained_at }} on {{ model.train_size }} emails. Rule-based analysers run alongside it, so every score is explainable.</p>
+      {% else %}
+        <div class="banner">No model trained yet. Run <code>python -m phishhook train</code>. Rule-based analysis still works.</div>
+      {% endif %}
+    </div>
+    <div class="glass panel">
+      <div class="panel-head"><h2>Gmail</h2><span class="meta">Read-only</span></div>
+      {% if gmail_ok %}<a class="btn block" href="{{ url_for('gmail_page') }}">Scan my inbox</a>
+      {% else %}<p class="small" style="margin:0">Optional. See the <a href="{{ url_for('gmail_page') }}">setup steps</a>.</p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

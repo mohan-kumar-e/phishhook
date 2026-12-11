@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Gmail{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><div class="eyebrow">Gmail</div><h1>Gmail inbox scan</h1>
+  <p class="lede">Connect a Google account with the read-only Gmail scope and scan the latest messages. PhisHook can never send, delete or change mail.</p></div>
+</section>
+{% if not ok %}
+<div class="grid-side">
+  <div class="glass panel">
+    <div class="panel-head"><h2>Setup</h2><span class="meta">One time</span></div>
+    <div class="banner">{{ why }}</div>
+    <ol class="steps" style="margin-top:12px">
+      <li>Google Cloud Console &gt; APIs &amp; Services &gt; enable <b>Gmail API</b>.</li>
+      <li>Credentials &gt; Create OAuth client &gt; <b>Web application</b>, with redirect URI <code>http://127.0.0.1:5000/gmail/callback</code>.</li>
+      <li>Save the JSON as <code>secrets/credentials.json</code>. This folder is git-ignored. Never commit it.</li>
+      <li><code>pip install -r requirements-gmail.txt</code> and restart.</li>
+    </ol>
+  </div>
+  <div class="glass panel">
+    <div class="panel-head"><h2>Privacy</h2></div>
+    <ul class="list">
+      <li><b>Scope</b><br>gmail.readonly</li>
+      <li><b>Storage</b><br>Token stays in secrets/ on this computer</li>
+      <li><b>Analysis</b><br>Runs offline, nothing is sent to third parties</li>
+    </ul>
+  </div>
+</div>
+{% else %}
+<div class="glass panel">
+  <div class="panel-head"><h2>{{ 'Connected' if connected else 'Not connected' }}</h2>
+  {% if connected %}<a class="btn primary" href="{{ url_for('gmail_page', scan=1) }}">Scan latest 15 emails</a>
+  {% else %}<a class="btn primary" href="{{ url_for('gmail_connect') }}">Connect Google account (read-only)</a>{% endif %}</div>
+</div>
+{% if results %}
+<div class="glass panel">
+  <div class="panel-head"><h2>Results</h2><span class="meta">{{ results|length }} messages</span></div>
+  <div class="table-wrap"><table class="hist"><tr><th>Score</th><th>Verdict</th><th>Subject</th><th>From</th></tr>
+  {% for r in results %}<tr class="link" data-href="{{ url_for('report', scan_id=r.id) }}"><td class="num"><b>{{ r.score }}</b></td><td><span class="vbadge v-{{ r.verdict }}">{{ r.verdict }}</span></td>
+  <td class="break"><a class="rowlink" href="{{ url_for('report', scan_id=r.id) }}">{{ r.email.subject }}</a></td><td class="small mono">{{ r.email.from_addr }}</td></tr>{% endfor %}</table></div>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

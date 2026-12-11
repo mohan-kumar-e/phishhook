@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Recent Emails</title></head>
+<body>
+  <h1>Last 10 Emails:</h1>
+  <ul>
+    {% for email in emails %}
+      <li>{{ email }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

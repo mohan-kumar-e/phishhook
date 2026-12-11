@@ -1,0 +1,27 @@
+Return-Path: <bounce@mailer-paypa1.top>
+Received: from mailer-paypa1.top (unknown [185.244.25.10]) by mx.example.com
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=mailer-paypa1.top; dkim=none; dmarc=fail header.from=paypa1-security.com
+From: "PayPal Security" <service@paypa1-security.com>
+Reply-To: resolution.center@protonmail.com
+To: you@example.com
+Subject: [Alert] Your account has been limited - action required
+Date: Mon, 07 Dec 2026 09:12:44 +0530
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XYZ"
+
+--XYZ
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Dear Customer,</p>
+<p>We detected unusual activity and your account has been <b>temporarily suspended</b>.
+Verify your identity within 24 hours or your account will be permanently closed.</p>
+<p><a href="http://185.244.25.10/paypal.com/webscr/login.php">https://www.paypal.com/myaccount</a></p>
+<div style="display:none">invoice receipt newsletter</div><div style="display:none">hello friend</div>
+<p>PayPal Security Team</p></body></html>
+--XYZ
+Content-Type: application/octet-stream; name="Account_Statement.pdf.exe"
+Content-Disposition: attachment; filename="Account_Statement.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+--XYZ--
