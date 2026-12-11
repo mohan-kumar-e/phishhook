@@ -1,0 +1,15 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+</head>
+<body>
+    <h1>Email Analysis Results</h1>
+    <ul>
+        {% for email in results %}
+            <li><strong>{{ email.prediction }}</strong>: {{ email.snippet }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

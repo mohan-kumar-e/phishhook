@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Report #{{ scan_id }}{% endblock %}
+{% block content %}
+<section class="glass panel report-head v-{{ r.verdict }}">
+  <div class="gauge" style="--v: {{ r.score }}"><div><b>{{ r.score }}</b><span>/100</span></div></div>
+  <div class="verdict-text">
+    <div class="eyebrow" style="margin-bottom:8px">Report #{{ scan_id }}</div>
+    <span class="vbadge v-{{ r.verdict }}">{{ r.verdict|upper }}</span>
+    {% if kind == 'url' %}
+      <div class="subject mono break">{{ r.url }}</div>
+      <div class="muted small">Registered domain: <b>{{ r.registered_domain or '?' }}</b></div>
+    {% else %}
+      <div class="subject">{{ r.email.subject or '(no subject)' }}</div>
+      <div class="muted small">From <b>{{ r.email.from_name }}</b> &lt;{{ r.email.from_addr or 'unknown' }}&gt;
+        {% if r.email.reply_to %} · reply-to {{ r.email.reply_to }}{% endif %}</div>
+      <div class="muted tiny mono" style="margin-top:4px">analysed in {{ r.elapsed_ms }} ms · sha256 {{ r.sha256[:16] }}... · {{ ts|ago }}</div>
+    {% endif %}
+  </div>
+  <a class="btn" href="{{ url_for('index') }}">Analyze another</a>
+</section>
+
+<div class="grid-side">
+  <div class="glass panel">
+    {% set sigs = r.signals %}
+    <div class="panel-head"><h2>Why? Evidence</h2><span class="meta">{{ sigs|length }} indicator{{ '' if sigs|length == 1 else 's' }}</span></div>
+    {% if not sigs %}<div class="empty">No indicators found.</div>{% endif %}
+    <ul class="signals">
+    {% for s in sigs %}
+      <li class="sev-{{ s.severity }}">
+        <span class="tag">{{ s.category }}</span>
+        <div class="sig-body"><b>{{ s.name.replace('_',' ') }}</b><span class="small">{{ s.detail }}</span></div>
+        <span class="w">+{{ (s.weight*100)|round|int }}</span>
+      </li>
+    {% endfor %}
+    </ul>
+    <p class="hint">Score = 1 − Π(1 − weight) over all evidence (noisy-OR), so one strong indicator is enough to flag an email.</p>
+  </div>
+
+  <div class="side">
+    {% if r.advice %}<div class="glass panel"><div class="panel-head"><h2>What should I do?</h2></div><ol class="steps">{% for a in r.advice %}<li>{{ a }}</li>{% endfor %}</ol></div>{% endif %}
+    {% if r.ml and r.ml.available %}
+    <div class="glass panel">
+      <div class="panel-head"><h2>ML text model</h2><span class="meta">{{ (r.ml.probability*100)|round(1) }}%</span></div>
+      <div class="meter"><span style="width: {{ (r.ml.probability*100)|round }}%"></span></div>
+      <p class="small">Phishing probability from TF-IDF + logistic regression.</p>
+      <div class="terms">{% for t in r.ml.top_terms %}<span class="term {{ t.direction }}" title="{{ t.contribution }}">{{ t.term }}</span>{% endfor %}</div>
+      <p class="hint">Filled words push towards phishing, outlined words towards legitimate.</p>
+    </div>
+    {% endif %}
+    {% if r.links %}
+    <div class="glass panel">
+      <div class="panel-head"><h2>Links</h2><span class="meta">{{ r.links|length }}</span></div>
+      <div class="table-wrap"><table class="links"><tr><th>Risk</th><th>Domain</th><th>Shown as</th></tr>
+      {% for l in r.links %}<tr><td><span class="risk {{ 'hi' if l.risk >= 0.55 else 'mid' if l.risk >= 0.25 else 'lo' }}">{{ (l.risk*100)|round|int }}</span></td>
+        <td class="mono break" title="{{ l.url }}">{{ l.registered_domain }}</td><td class="small break">{{ l.text[:40] }}</td></tr>{% endfor %}
+      </table></div>
+    </div>
+    {% endif %}
+    {% if r.email and r.email.qr_codes %}
+    <div class="glass panel"><div class="panel-head"><h2>QR codes found in images</h2></div>
+      <ul class="list">{% for q in r.email.qr_codes %}<li><span class="muted">{{ q.source }}</span><br><span class="mono break">{{ q.data }}</span></li>{% endfor %}</ul>
+      <p class="hint">Decoded with OpenCV. Text-only filters never see these links.</p></div>
+    {% endif %}
+    {% if r.email and r.email.attachments %}
+    <div class="glass panel"><div class="panel-head"><h2>Attachments</h2></div><ul class="list">{% for a in r.email.attachments %}<li class="mono">{{ a.filename }} <span class="muted">({{ a.content_type }}, {{ a.size }} B)</span></li>{% endfor %}</ul></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

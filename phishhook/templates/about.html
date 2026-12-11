@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><div class="eyebrow">How it works</div><h1>How PhisHook decides</h1>
+  <p class="lede">Five rule-based analysers and a text model each add evidence. The evidence is fused into one 0 to 100 risk score, and every point of it is traceable.</p></div>
+  <div class="hero-meta"><span>Safe <b>&lt; 25</b></span><span>Suspicious <b>25 to 54</b></span><span>Phishing <b>55+</b></span></div>
+</section>
+<div class="cards">
+  <div class="glass panel"><div class="idx">01</div><h2>URL analyser</h2><p class="small">Typosquatting (edit distance + homoglyphs like paypa1, rn→m), brand names in sub-domains and paths, punycode, raw IPs, '@' tricks, shorteners, abused TLDs, executable downloads.</p></div>
+  <div class="glass panel"><div class="idx">02</div><h2>Header analyser</h2><p class="small">SPF / DKIM / DMARC results, display-name spoofing ("PayPal" &lt;x@gmail.com&gt;), free-mail "officials" and executives (CEO fraud), Reply-To and Return-Path mismatches, look-alike sender domains.</p></div>
+  <div class="glass panel"><div class="idx">03</div><h2>Content analyser</h2><p class="small">Urgency, threats, credential / OTP / Aadhaar requests, reward lures, payment pressure, secrecy (BEC), QR-code lures, link text that differs from the link target, HTML forms, hidden text.</p></div>
+  <div class="glass panel"><div class="idx">04</div><h2>QR codes (quishing)</h2><p class="small">Every image attachment, inline cid: image and data: URI is scanned for QR codes with OpenCV. Decoded links go through the URL analyser, and UPI / crypto payment QRs are flagged too.</p></div>
+  <div class="glass panel"><div class="idx">05</div><h2>Attachments</h2><p class="small">Executables, scripts, HTML / SVG smuggling, macro documents, disk images, double extensions (invoice.pdf.exe).</p></div>
+  <div class="glass panel"><div class="idx">06</div><h2>ML model</h2><p class="small">TF-IDF word 1 to 2-grams + character 3 to 5-grams into logistic regression. Explainable: the words that drove the decision are shown on every report.</p></div>
+  <div class="glass panel"><div class="idx">07</div><h2>Fusion</h2><p class="small">Noisy-OR: risk = 1 − Π(1 − w<sub>i</sub>). One strong indicator is enough, and weak ones add up.</p></div>
+</div>
+{% if model %}<div class="glass panel"><div class="panel-head"><h2>Model card</h2></div><pre>{{ model|tojson(indent=2) }}</pre></div>{% endif %}
+{% endblock %}

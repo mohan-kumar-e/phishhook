@@ -1,0 +1,6 @@
+text,label
+"Please verify your account by clicking this link http://phishingsite.com",phishing
+"Dear student, your exam schedule has been uploaded",legit
+"Urgent: Reset your university password now",phishing
+"Meeting rescheduled to Monday. Please check your calendar.",legit
+"Important: Confirm your login to avoid account suspension",phishing

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><div class="eyebrow">History</div><h1>Scan history</h1>
+  <p class="lede">Every email, link and Gmail message checked on this computer. Click a row to open its full report.</p></div>
+</section>
+<div class="kpis">
+  <div class="glass stat"><div class="stat-label">Total scans</div><div class="stat-value">{{ stats.values()|sum }}</div></div>
+  <div class="glass stat"><div class="stat-label">Phishing</div><div class="stat-value">{{ stats.get('phishing',0) }}</div><div class="stat-note">Score 55 and above</div></div>
+  <div class="glass stat"><div class="stat-label">Suspicious</div><div class="stat-value">{{ stats.get('suspicious',0) }}</div><div class="stat-note">Score 25 to 54</div></div>
+  <div class="glass stat"><div class="stat-label">Safe</div><div class="stat-value">{{ stats.get('safe',0) }}</div><div class="stat-note">Score below 25</div></div>
+</div>
+<div class="glass panel">
+  <div class="panel-head"><h2>Recent scans</h2><span class="meta">Latest 200</span></div>
+  <div class="table-wrap"><table class="hist">
+    <tr><th>When</th><th>Type</th><th>Subject / URL</th><th>Sender</th><th>Score</th><th>Verdict</th></tr>
+    {% for id, ts, kind, subj, sender, score, verdict in rows %}
+    <tr class="link" data-href="{{ url_for('report', scan_id=id) }}"><td class="small muted">{{ ts|ago }}</td><td><span class="tag">{{ kind }}</span></td>
+      <td class="break"><a class="rowlink" href="{{ url_for('report', scan_id=id) }}">{{ subj }}</a></td><td class="small mono break">{{ sender }}</td><td class="num"><b>{{ score }}</b></td><td><span class="vbadge v-{{ verdict }}">{{ verdict }}</span></td></tr>
+    {% else %}<tr><td colspan="6" class="empty">No scans yet.</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+Authentication-Results: mx.example.com; spf=softfail smtp.mailfrom=m365-auth.support; dkim=none; dmarc=fail
+From: "Microsoft 365 Admin" <admin@m365-auth.support>
+To: you@company.com
+Subject: Action required: re-enable multi-factor authentication
+Content-Type: text/plain
+
+Dear User,
+Your Microsoft 365 multi-factor authentication expires today. Scan the QR code below with your phone
+to verify your login within 12 hours, otherwise access to your mailbox will be restricted.
+[QR CODE]
+IT Helpdesk

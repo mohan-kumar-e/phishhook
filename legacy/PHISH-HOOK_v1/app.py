@@ -18,9 +18,9 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY", "change-me")
 # Gmail API Setup
 # ---------------------------
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
-CLIENT_SECRETS_FILE = os.getenv("GOOGLE_CLIENT_SECRETS", "credentials.json")
+CLIENT_SECRETS_FILE = r"C:\Users\mohan\OneDrive\Desktop\PHISH-HOOK\credentials.json"
 REDIRECT_URI = os.getenv("OAUTH_REDIRECT_URI", "http://127.0.0.1:5000/callback")
-TOKEN_FILE = os.getenv("GMAIL_TOKEN_FILE", "token.json")
+TOKEN_FILE = r"C:\Users\mohan\OneDrive\Desktop\PHISH-HOOK\token.json"
 
 # ---------------------------
 # Load Model & Vectorizer
@@ -85,7 +85,7 @@ def index():
             print(f"Error reading token: {e}")
 
     return """
-        <h2>PhishSentry — Gmail Integration</h2>
+        <h2>PhishHook — Gmail Integration</h2>
         <p>Connect your Google account to fetch emails.</p>
         <a href='/authorize'>Authorize with Google</a>
     """
@@ -121,7 +121,7 @@ def oauth2callback():
         creds = flow.credentials
 
         # Ensure directory exists
-        os.makedirs(os.path.dirname(TOKEN_FILE) or ".", exist_ok=True)
+        os.makedirs(os.path.dirname(TOKEN_FILE), exist_ok=True)
 
         # Save token securely
         with open(TOKEN_FILE, "w") as token:

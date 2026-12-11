@@ -1,0 +1,10 @@
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=amazon.in; dkim=pass header.d=amazon.in; dmarc=pass
+From: "Amazon.in" <shipment-tracking@amazon.in>
+To: you@example.com
+Subject: Your Amazon.in order #403-1234567 has shipped
+Content-Type: text/plain
+
+Hello Mohan,
+Your package with "Raspberry Pi 5 (8GB)" has shipped and will arrive Thursday.
+Track your package: https://www.amazon.in/gp/your-account/order-history
+Thanks for shopping with us.

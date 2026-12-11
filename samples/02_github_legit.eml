@@ -1,0 +1,15 @@
+Return-Path: <noreply@github.com>
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+From: GitHub <noreply@github.com>
+To: you@example.com
+Subject: [mohan/qrypta] Pull request #42: Add ML-KEM prekey rotation
+Date: Mon, 07 Dec 2026 11:02:10 +0530
+Content-Type: text/plain; charset="utf-8"
+
+Karthik requested your review on this pull request.
+
+Add ML-KEM prekey rotation (#42)
+3 files changed, 120 additions, 14 deletions
+
+View it on GitHub: https://github.com/mohan/qrypta/pull/42
+You are receiving this because your review was requested.

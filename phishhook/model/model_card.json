@@ -1,0 +1,39 @@
+{
+  "trained_at": "2026-12-10 15:31:38",
+  "train_size": 1600,
+  "class_balance": {
+    "legit": 800,
+    "phishing": 800
+  },
+  "cross_validation": {
+    "folds": 5,
+    "n": 1600,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": {
+      "tn": 800,
+      "fp": 0,
+      "fn": 0,
+      "tp": 800
+    }
+  },
+  "holdout_original_emails": {
+    "n": 48,
+    "accuracy": 0.9583,
+    "precision": 0.9583,
+    "recall": 0.9583,
+    "f1": 0.9583,
+    "roc_auc": 0.9965,
+    "false_positive_rate": 0.0417,
+    "confusion_matrix": {
+      "tn": 23,
+      "fp": 1,
+      "fn": 1,
+      "tp": 23
+    }
+  }
+}

@@ -1,11 +1,8 @@
-# OAuth secrets and tokens - never commit
-credentials.json
-token.json
-client_secret*.json
-.env
-# generated model artifacts (rebuild with train_model.py)
-model/*.pkl
 __pycache__/
 *.pyc
 .venv/
 venv/
+secrets/
+credentials.json
+token.json
+*.db
