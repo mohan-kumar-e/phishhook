@@ -18,9 +18,9 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY", "change-me")
 # Gmail API Setup
 # ---------------------------
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
-CLIENT_SECRETS_FILE = r"C:\Users\mohan\OneDrive\Desktop\PHISH-HOOK\credentials.json"
+CLIENT_SECRETS_FILE = os.getenv("GOOGLE_CLIENT_SECRETS", "credentials.json")
 REDIRECT_URI = os.getenv("OAUTH_REDIRECT_URI", "http://127.0.0.1:5000/callback")
-TOKEN_FILE = r"C:\Users\mohan\OneDrive\Desktop\PHISH-HOOK\token.json"
+TOKEN_FILE = os.getenv("GMAIL_TOKEN_FILE", "token.json")
 
 # ---------------------------
 # Load Model & Vectorizer
