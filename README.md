@@ -48,7 +48,7 @@ The dashboard uses a clean white glass design with a light / dark toggle.
 | Attachments, HTML | ignored (text/plain part only) | Parsed: forms, hidden text, link mismatches, risky files |
 | QR codes (quishing) | ignored | Every image (attachment, inline `cid:`, `data:` URI) is QR-decoded with OpenCV, and the decoded links / UPI / crypto payloads are analysed |
 | Input | Gmail only | Paste, `.eml` upload, URL check, REST API, CLI, Gmail |
-| Paths | `C:\Users\mohan\...` hard-coded | Relative paths and env vars |
+| Paths | absolute Windows paths hard-coded | Relative paths and env vars |
 | Secrets | `credentials.json` / `token.json` inside the project | `secrets/` folder, git-ignored, env-configurable |
 | Web security | `debug=True`, static secret key | CSRF tokens, CSP, random secret, debug off |
 | Bugs | `/emails` route had no decorator; template referenced missing vars | Fixed |
