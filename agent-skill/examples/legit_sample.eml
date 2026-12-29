@@ -1,0 +1,20 @@
+Return-Path: <noreply@github.com>
+Authentication-Results: mx.example.net; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+From: GitHub <noreply@github.com>
+To: user@example.com
+Subject: [GitHub] A third-party OAuth application has been added to your account
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hey there,
+
+A third-party OAuth application (Example CI) with read:user scope was recently
+authorized to access your account.
+
+Visit https://github.com/settings/applications for more information.
+
+To see this and other security events for your account, visit
+https://github.com/settings/security-log
+
+Thanks,
+The GitHub Team

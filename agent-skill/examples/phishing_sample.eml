@@ -1,0 +1,28 @@
+Return-Path: <bounce@mailer-x91.top>
+Authentication-Results: mx.example.net; spf=softfail smtp.mailfrom=mailer-x91.top; dkim=none; dmarc=fail header.from=paypa1-support.com
+From: "PayPal Security <service@paypal.com>" <alert@paypa1-support.com>
+Reply-To: paypal.resolution.team@gmail.com
+To: user@example.com
+Subject: URGENT: Your account will be suspended within 24 hours
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We detected unusual activity on your account. To avoid it being suspended,
+please verify your account immediately.</p>
+<p><a href="http://paypal.com.secure-login.account-verify.xyz/signin">https://www.paypal.com/signin</a></p>
+<p>Or use this short link: https://bit.ly/3xYzAbc</p>
+<p>Failure to confirm your identity within 24 hours will result in permanent restriction.</p>
+</body></html>
+
+--b1
+Content-Type: application/octet-stream; name="Invoice_8812.pdf.html"
+Content-Disposition: attachment; filename="Invoice_8812.pdf.html"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PC9odG1sPg==
+--b1--
