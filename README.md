@@ -89,8 +89,8 @@ Send `{"raw": "<full .eml text>"}` for the best results, since headers enable SP
 2. Save the JSON as `secrets/credentials.json`.
 3. Run `pip install -r requirements-gmail.txt`, open the **Gmail** tab and connect.
 
-> ⚠️ Your old project folders contain a real `credentials.json` and `token.json`. They were **not** copied here.
-> If those folders were ever shared or uploaded, revoke the token at https://myaccount.google.com/permissions and rotate the client secret.
+> **Note:** never commit `credentials.json` or `token.json`. Both are git-ignored and belong in `secrets/`.
+> If a token is ever exposed, revoke it at https://myaccount.google.com/permissions and rotate the client secret.
 
 ## Quishing: why QR decoding matters
 `samples/07_quishing_compromised_account.eml` is sent from a **real, compromised colleague account**: SPF, DKIM and DMARC
@@ -147,7 +147,7 @@ look-alike and brand-in-domain senders, link-text mismatches, urgency and OTP/KY
 python agent-skill\scripts\analyze_email.py agent-skill\examples\phishing_sample.eml --format text
 ```
 
-See `agent-skill/SKILL.md` for how an agent uses it.
+See `agent-skill/SKILL.md` for how an agent uses it. It is also listed on Agensi: https://www.agensi.io/skills/phishook-phishing-email-checker
 
 ## Limitations and future work
 - URL checks are offline/lexical. Adding live reputation (Google Safe Browsing, PhishTank, VirusTotal) and domain age (WHOIS) would raise recall.
