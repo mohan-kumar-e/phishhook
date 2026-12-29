@@ -134,6 +134,7 @@ phishhook/
   model/         trained model + model_card.json
 samples/         7 demo .eml files (incl. 2 quishing)
 agent-skill/     offline SKILL.md version for AI agents
+agent-skill-qr/  QR Check: offline QR code checker skill
 tests/           pytest suite
 legacy/          original code for comparison (secrets removed)
 ```
@@ -148,6 +149,16 @@ python agent-skill\scripts\analyze_email.py agent-skill\examples\phishing_sample
 ```
 
 See `agent-skill/SKILL.md` for how an agent uses it. It is also listed on Agensi: https://www.agensi.io/skills/phishook-phishing-email-checker
+
+## Agent skill: QR Check
+`agent-skill-qr/` turns the quishing decoder into a separate skill: give it a photo, screenshot, poster or .eml and it decodes
+every QR code and explains what scanning it would do. It checks web links (look-alike and decoy domains, shorteners,
+app downloads), UPI payment codes (prefilled amounts, brand names that do not match the UPI ID, the "scan to receive"
+scam), crypto, Wi-Fi and 2FA codes. Offline; links are never opened.
+
+```bat
+python agent-skill-qr\scripts\qr_check.py agent-skill-qr\examples --format text
+```
 
 ## Limitations and future work
 - URL checks are offline/lexical. Adding live reputation (Google Safe Browsing, PhishTank, VirusTotal) and domain age (WHOIS) would raise recall.
