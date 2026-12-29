@@ -1,0 +1,36 @@
+From: IT Helpdesk <helpdesk@example.org>
+To: user@example.org
+Subject: Action required: re-enable multi-factor authentication
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7320664507190522704=="
+
+--===============7320664507190522704==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your mailbox will be locked today. Scan the attached code with your phone to =
+keep access.
+
+--===============7320664507190522704==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="mfa-code.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADBklEQVR4nO2cTW6kMBCFX42Remmk
+HKCPYm6WM+UGcJQ+QCR72ZLRm0WVacguiYbugWLRIsAnFaJUf36OEN8+pj/fZwCHHHLIIYcccuiY
+kNjR2dWpB4AiItLPIkNpDwxPMc+h/aFEkswAUDpzhgGBQLkQQCBJcgvtZ55D+0EtKpQeSB+AIN4F
+iJ8d9AyzEAUQINTdzXPo+VDKgUi3TlMHmQHLFS9hnkP7Q6UDpmtdOQPHFzLPoZ2gSOqHn6534Vg6
+iPRBSwh1C7J+hfYzz6G9oUlERHoA6XahvC+pw45ZW41nmefQ3pXll1E2gbsQZRYNGV8fePF3cug3
+ELSrTBnQJnOM1mRyjFZMrO6SJMcXfyeHfgPBPnIkzQVYdTyBpGfmFhwRqHML94gjQ2iTp0CkHNg+
+fG03ogUGvesx4vBQyxrth8xBf9QtxmjO8HjYPeLQkH1ksmpe4LjNJDrZjiQQLZ24R5wCKpfVN9d1
+jfc8i127dZsx1X/yTg79BGoxopUQjzSxKjCszaieNU4AreqIlW8spaR1pCu3cI84OLSNEUuTmdfR
+YpVOvI44PLSpInXlIrTWQ4tKn0ecC1o8Yuk19AytxmyjK6Ts3ecZIF3XkJRnADFDEAFB/OyI0gMo
+YosaUw9IGvc1z6EnQRzLhUB5NJmBIiqSCG2VK/pq+HkgketdZw8yIJDMs4kkhniX5irBdZYngEwC
+kT40RlSidBUoPQQxA1OfCZVYLvnj1d/Jod9AiyhmFiTOYjXDYJIIAbrabrjy9kxQrDrKliFWyDsr
+MPWzqNhSpNNrvl/j+NCioQoEUAGUt8pJAgXoIGmsQBoBQXnzGHECyLpP+ytUogBA/BSivFVMAvUS
+27mxs3kOPQta9nSJXO+6mU8GzM1TYrV5hGeNw0NrneVDGDMirLUzejQ1lc8sTwbpIGq2TcDSz2Jq
+3OI7gc8JqXZms/qVbiIWHp5unkP/GNroI/IijMlrIe5DO+NZ4/jQosUG1nqplT7i8ZxrqM4Aif9n
+Mocccsghhxxy6IfQX92hkQQUTWKGAAAAAElFTkSuQmCC
+
+--===============7320664507190522704==--
