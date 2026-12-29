@@ -133,9 +133,21 @@ phishhook/
   data/          original_emails.csv (hold-out), synthetic_seed.csv
   model/         trained model + model_card.json
 samples/         7 demo .eml files (incl. 2 quishing)
+agent-skill/     offline SKILL.md version for AI agents
 tests/           pytest suite
 legacy/          original code for comparison (secrets removed)
 ```
+
+## Agent skill version
+`agent-skill/` is a lightweight, dependency-free version of PhisHook packaged as a SKILL.md skill for AI coding agents.
+It runs fully offline (no Gmail login, no network calls, no model file) and reuses the same rule ideas: SPF/DKIM/DMARC,
+look-alike and brand-in-domain senders, link-text mismatches, urgency and OTP/KYC requests, and risky attachments.
+
+```bat
+python agent-skill\scripts\analyze_email.py agent-skill\examples\phishing_sample.eml --format text
+```
+
+See `agent-skill/SKILL.md` for how an agent uses it.
 
 ## Limitations and future work
 - URL checks are offline/lexical. Adding live reputation (Google Safe Browsing, PhishTank, VirusTotal) and domain age (WHOIS) would raise recall.
