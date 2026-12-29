@@ -194,7 +194,7 @@ def test_benign_qr_low_weight(eng):
 def test_bec_executive_on_freemail():
     pe = parse_raw_email((SAMPLES / "03_ceo_fraud.eml").read_text())
     assert "freemail_executive" in names(header_signals(pe))
-    pe2 = parse_input(sender='"Dr. Ravi Shankar, Dean" <dean.office.hits@gmail.com>', body="Please call me.")
+    pe2 = parse_input(sender='"Dr. Ravi Shankar, Dean" <dean.office.univ@gmail.com>', body="Please call me.")
     assert "freemail_executive" in names(header_signals(pe2))
     pe3 = parse_input(sender='"Ravi" <ravi1990@gmail.com>', body="Dinner tonight?")
     assert "freemail_executive" not in names(header_signals(pe3))
