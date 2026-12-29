@@ -30,7 +30,7 @@ BRANDS = [("PayPal", "paypal.com"), ("Amazon", "amazon.in"), ("Apple", "apple.co
 BAD_TLDS = ["xyz", "top", "click", "support", "online", "site", "info", "live", "icu", "shop"]
 NAMES = ["Priya", "Rahul", "Ananya", "Arjun", "Kavya", "Vikram", "Sneha", "Karthik", "Divya", "Rohan", "Meera", "Aditya",
          "Lakshmi", "Suresh", "Neha", "Sam", "Emily", "David", "Fatima", "Chen"]
-ORGS = ["company.com", "hindustanuniv.ac.in", "techcorp.in", "infosys.com", "college.edu", "startup.io", "agency.co.in"]
+ORGS = ["company.com", "university.ac.in", "techcorp.in", "infosys.com", "college.edu", "startup.io", "agency.co.in"]
 
 
 def _bad_domain(brand_dom: str) -> str:
@@ -115,7 +115,7 @@ def _legit() -> dict:
         s, b, f = (f"Your {brand} order has shipped", f"Hi {n2}, your order #{R.randint(10**6, 10**7)} has shipped and should arrive by {pick(['Monday', 'Thursday', 'the 14th'])}. "
                    f"You can track it any time from Your Orders in the {brand} app.", f"shipment-tracking@{dom}")
     elif kind == 2:
-        s, b, f = ("Assignment deadline extended", f"Dear students, the deadline for assignment {R.randint(1, 6)} has been extended to Friday. Submit through the LMS as usual. Regards, Dr. {n1}", f"{n1.lower()}@hindustanuniv.ac.in")
+        s, b, f = ("Assignment deadline extended", f"Dear students, the deadline for assignment {R.randint(1, 6)} has been extended to Friday. Submit through the LMS as usual. Regards, Dr. {n1}", f"{n1.lower()}@university.ac.in")
     elif kind == 3:
         s, b, f = (f"Your {brand} statement is ready", f"Hello {n2}, your monthly statement for {pick(['October', 'November', 'December'])} is now available. "
                    f"Sign in through the official app or website you normally use to view it. We will never ask for your password or OTP by email.", f"statements@{dom}")
