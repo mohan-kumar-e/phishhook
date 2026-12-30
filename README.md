@@ -155,6 +155,8 @@ See `agent-skill/SKILL.md` for how an agent uses it. It is also listed on Agensi
 every QR code and explains what scanning it would do. It checks web links (look-alike and decoy domains, shorteners,
 app downloads), UPI payment codes (prefilled amounts, brand names that do not match the UPI ID, the "scan to receive"
 scam), crypto, Wi-Fi and 2FA codes. Offline; links are never opened.
+Listed on agensi: https://www.agensi.io/skills/qr-check-is-this-qr-code-safe-to-scan
+
 
 ```bat
 python agent-skill-qr\scripts\qr_check.py agent-skill-qr\examples --format text
